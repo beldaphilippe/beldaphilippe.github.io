@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { isLang, splitId, useTranslations, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  // ignore entries that are not inside a language folder (e.g. a stray src/content/projects/x.md)
+  const all = (await getCollection('projects')).filter((e) => isLang(splitId(e.id).lang));
+
+  return all.map((entry) => {
+    const { lang, slug } = splitId(entry.id);
+    const available = all
+      .filter((e) => splitId(e.id).slug === slug)
+      .map((e) => splitId(e.id).lang);
+    return { params: { lang, slug }, props: { entry, available } };
+  });
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const { entry, available } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, tags, year, role, team, live, repo } = entry.data;
+---
+<BaseLayout title={title} description={summary} available={available}>
+  <p><a href={`/${lang}/projects/`}>{t('projects.back')}</a></p>
+  <h1>{title}</h1>
+  <p class="meta">
+    {year}{role && ` · ${role}`}
+    <br>{team}
+  </p>
+  <div class="tags">{tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>
+
+  <Content />
+
+  <p>
+    {live && <a class="btn" href={live}>{t('btn.live')}</a>}
+    {repo && <a class="btn secondary" href={repo}>{t('btn.source')}</a>}
+  </p>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+import { getLangFromUrl, useTranslations, languages, langCodes, type Lang } from '../i18n/ui';
+
+interface Props {
+  available?: Lang[];
+}
+
+const { available = langCodes } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const links = [
+  { href: `/${lang}/`, icon: '🏠', label: t('nav.home') },
+  { href: `/${lang}/projects/`, icon: '🗂️', label: t('nav.projects') },
+  { href: `/${lang}/about/`, icon: '👤', label: t('nav.about') },
+  { href: `/${lang}/contact/`, icon: '✉️', label: t('nav.contact') },
+];
+
+const isActive = (href: string) => (href === `/${lang}/` ? path === href : path.startsWith(href));
+const switchTo = (code: string) => path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`);
+
+const themeLabels = JSON.stringify({
+  system: t('theme.system'),
+  light: t('theme.light'),
+  dark: t('theme.dark'),
+});
+---
+<aside class="sidebar" id="sidebar">
+  <button id="toggle" aria-expanded="true" aria-controls="sidebar" aria-label={t('nav.toggle')}>☰</button>
+
+  <nav>
+    {links.map((l) => (
+      <a href={l.href} title={l.label} aria-current={isActive(l.href) ? 'page' : undefined}>
+        <span class="icon" aria-hidden="true">{l.icon}</span>
+        <span class="label">{l.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="bottom">
+    {available.length > 1 && (
+      <div class="lang-switch">
+        {available.map((code) => (
+          <a
+            href={switchTo(code)}
+            hreflang={code}
+            lang={code}
+            title={languages[code]}
+            aria-current={code === lang ? 'true' : undefined}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    )}
+    <button id="theme" data-labels={themeLabels}>🖥️</button>
+  </div>
+</aside>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('toggle');
+  const themeBtn = document.getElementById('theme');
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const read = (key) => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const write = (key, value) => {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {}
+  };
+
+  // --- Sidebar collapse ---
+  if (read('sidebar') === 'collapsed') {
+    sidebar.classList.add('collapsed');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', () => {
+    const collapsed = sidebar.classList.toggle('collapsed');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    write('sidebar', collapsed ? 'collapsed' : 'expanded');
+  });
+
+  // --- Theme: system -> light -> dark ---
+  const order = ['system', 'light', 'dark'];
+  const icons = { system: '🖥️', light: '☀️', dark: '🌙' };
+  const labels = JSON.parse(themeBtn.dataset.labels);
+
+  const currentChoice = () => {
+    const saved = read('theme');
+    return saved === 'light' || saved === 'dark' ? saved : 'system';
+  };
+
+  function apply(choice) {
+    document.documentElement.dataset.theme =
+      choice === 'system' ? (mq.matches ? 'dark' : 'light') : choice;
+    themeBtn.textContent = icons[choice];
+    themeBtn.title = labels[choice];
+    themeBtn.setAttribute('aria-label', labels[choice]);
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const next = order[(order.indexOf(currentChoice()) + 1) % order.length];
+    write('theme', next === 'system' ? null : next);
+    apply(next);
+  });
+
+  // Follow live OS changes while in "system" mode
+  mq.addEventListener('change', () => {
+    if (currentChoice() === 'system') apply('system');
+  });
+
+  apply(currentChoice());
+</script>
+
+
+<!-- --- -->
+<!-- const path = Astro.url.pathname; -->
+<!-- const links = [ -->
+<!--   { href: '/', icon: '🏠', label: 'Home' }, -->
+<!--   { href: '/projects/', icon: '🗂️', label: 'Projects' }, -->
+<!--   { href: '/about/', icon: '👤', label: 'About' }, -->
+<!--   { href: '/contact/', icon: '✉️', label: 'Contact' }, -->
+<!-- ]; -->
+<!-- const isActive = (href) => href === '/' ? path === '/' : path.startsWith(href); -->
+<!-- --- -->
+<!-- <aside class="sidebar" id="sidebar"> -->
+<!--   <button id="toggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar">☰</button> -->
+<!--   <nav> -->
+<!--     {links.map((l) => ( -->
+<!--       <a href={l.href} title={l.label} aria-current={isActive(l.href) ? 'page' : undefined}> -->
+<!--         <span class="icon" aria-hidden="true">{l.icon}</span> -->
+<!--         <span class="label">{l.label}</span> -->
+<!--       </a> -->
+<!--     ))} -->
+<!--   </nav> -->
+<!--   <div class="bottom"> -->
+<!--     <button id="theme" aria-label="Toggle light/dark theme" title="Toggle theme">🌓</button> -->
+<!--   </div> -->
+<!-- </aside> -->
+
+<!-- <script> -->
+<!--   const sidebar = document.getElementById('sidebar'); -->
+<!--   const toggle = document.getElementById('toggle'); -->
+<!--   const theme = document.getElementById('theme'); -->
+
+<!--   try { -->
+<!--     if (localStorage.getItem('sidebar') === 'collapsed') { -->
+<!--       sidebar.classList.add('collapsed'); -->
+<!--       toggle.setAttribute('aria-expanded', 'false'); -->
+<!--     } -->
+<!--   } catch {} -->
+
+<!--   toggle.addEventListener('click', () => { -->
+<!--     const collapsed = sidebar.classList.toggle('collapsed'); -->
+<!--     toggle.setAttribute('aria-expanded', String(!collapsed)); -->
+<!--     try { localStorage.setItem('sidebar', collapsed ? 'collapsed' : 'expanded'); } catch {} -->
+<!--   }); -->
+
+<!--   theme.addEventListener('click', () => { -->
+<!--     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; -->
+<!--     document.documentElement.dataset.theme = next; -->
+<!--     try { localStorage.setItem('theme', next); } catch {} -->
+<!--   }); -->
+<!-- </script> -->

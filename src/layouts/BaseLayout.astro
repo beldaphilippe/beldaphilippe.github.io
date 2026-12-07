@@ -1,0 +1,51 @@
+---
+import '../styles/theme.css';
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import { getLangFromUrl, useTranslations, langCodes, type Lang } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Languages in which the current page exists (defaults to all). */
+  available?: Lang[];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { title, description = t('site.description'), available = langCodes } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const alternates = Astro.site
+  ? available.map((code) => ({
+      code,
+      href: new URL(path.replace(/^\/[a-z]{2}(?=\/)/, `/${code}`), Astro.site).href,
+    }))
+  : [];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
+    <title>{title} · Your Name</title>
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved !== 'light' && saved !== 'dark') saved = null;
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <Sidebar available={available} />
+      <main class="content"><slot /></main>
+    </div>
+  </body>
+</html>
