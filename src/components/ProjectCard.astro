@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { splitId, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -9,27 +10,27 @@ interface Props {
 const { entry, lang } = Astro.props;
 if (!entry) throw new Error('ProjectCard needs an `entry` prop (a content collection entry)');
 
-const { title, summary, tags } = entry.data;
+const { title, summary, tags, image, imageAlt } = entry.data;
 const { slug } = splitId(entry.id);
 ---
 <a class="card" href={`/${lang}/projects/${slug}/`}>
-  <div class="cover" role="img" aria-label={title}></div>
+  {image ? (
+    <div class="cover has-image">
+      <Image
+        src={image}
+        alt={imageAlt ?? ''}
+        width={640}
+        height={360}
+        widths={[320, 640]}
+        sizes="(max-width: 600px) 100vw, 320px"
+      />
+    </div>
+  ) : (
+    <div class="cover" role="img" aria-label={title}></div>
+  )}
   <div class="body">
     <h3>{title}</h3>
     <p>{summary}</p>
     <div class="tags">{tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>
   </div>
 </a>
-
-<!-- --- -->
-<!-- const { entry } = Astro.props; -->
-<!-- const { title, summary, tags } = entry.data; -->
-<!-- --- -->
-<!-- <a class="card" href={`/projects/${entry.id}/`}> -->
-<!--   <div class="cover" role="img" aria-label={`${title} cover placeholder`}></div> -->
-<!--   <div class="body"> -->
-<!--     <h3>{title}</h3> -->
-<!--     <p>{summary}</p> -->
-<!--     <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div> -->
-<!--   </div> -->
-<!-- </a> -->

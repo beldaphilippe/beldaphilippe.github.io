@@ -2,12 +2,23 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { langCodes, useTranslations, type Lang } from '../../i18n/ui';
 
+// every src/assets/cv_*.pdf, as { "<path>": "<final url>" }
+const cvFiles = import.meta.glob<string>('../../assets/cv_*.pdf', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+
+const cvFor = (code: string) => cvFiles[`../../assets/cv_${code}.pdf`];
+
 export function getStaticPaths() {
   return langCodes.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
+
+const cvUrl = cvFor(lang) ?? cvFor('en');   // falls back to English if that language has no CV
 
 const skills = [
   { group: t('skills.frontend'), items: ['HTML', 'CSS', 'JavaScript', 'Astro'] },
@@ -36,5 +47,5 @@ const skills = [
     <li><strong>{t('about.edu')}</strong><br /><span class="meta">2018 – 2022</span></li>
   </ul>
 
-  <a class="btn" href="/cv.pdf">{t('btn.cv')}</a>
+  <a class="btn" href={cvUrl}>{t('btn.cv')}</a>
 </BaseLayout>
