@@ -1,4 +1,27 @@
 ---
-import { defaultLang } from '../i18n/ui';
-return Astro.redirect(`/${defaultLang}/`);
+import { defaultLang, langCodes } from '../i18n/ui';
+const target = `/${defaultLang}/`;
 ---
+<!doctype html>
+<html lang={defaultLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script define:vars={{ codes: langCodes, fallback: defaultLang }}>
+      var prefs = navigator.languages || [navigator.language || ''];
+      var pick = fallback;
+      for (var i = 0; i < prefs.length; i++) {
+        var c = prefs[i].slice(0, 2).toLowerCase();
+        if (codes.indexOf(c) > -1) { pick = c; break; }
+      }
+      location.replace('/' + pick + '/');
+    </script>
+  </head>
+  <body>
+    <p><a href={target}>Continue</a></p>
+  </body>
+</html>
