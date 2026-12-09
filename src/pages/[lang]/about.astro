@@ -21,9 +21,9 @@ const t = useTranslations(lang);
 const cvUrl = cvFor(lang) ?? cvFor('en');   // falls back to English if that language has no CV
 
 const skills = [
-  { group: t('skills.frontend'), items: ['HTML', 'CSS', 'JavaScript', 'Astro'] },
-  { group: t('skills.backend'), items: ['Node.js', 'Python', 'SQL'] },
-  { group: t('skills.tools'), items: ['Git', 'Linux', 'Figma'] },
+  { group: t('skills.prog_lang'), items: t('skills.prog_lang.list') },
+  { group: t('skills.other'), items: t('skills.other.list')},
+  { group: t('skills.tools'), items: t('skills.tools.list') },
 ];
 ---
 <BaseLayout title={t('nav.about')}>
@@ -42,9 +42,14 @@ const skills = [
 
   <h2>{t('about.experience')}</h2>
   <ul class="timeline">
-    <li><strong>{t('about.job1')}</strong><br /><span class="meta">2024 – {lang === 'es' ? 'Actualidad' : 'Present'}</span></li>
-    <li><strong>{t('about.job2')}</strong><br /><span class="meta">2022 – 2024</span></li>
-    <li><strong>{t('about.edu')}</strong><br /><span class="meta">2018 – 2022</span></li>
+    <li><strong>{t('about.job1')}</strong><br /><span class="meta">{t('about.job1.date')}</span></li>
+    <li><strong>{t('about.job2')}</strong><br /><span class="meta">{t('about.job2.date')}</span></li>
+  </ul>
+
+  <h2>{t('about.education')}</h2>
+  <ul class="timeline">
+    <li><strong>{t('about.edu2')}</strong><br /><span class="meta">{t('about.edu2.date')}</span></li>
+    <li><strong>{t('about.edu1')}</strong><br /><span class="meta">{t('about.edu1.date')}</span></li>
   </ul>
 
   <a class="btn" href={cvUrl}>{t('btn.cv')}</a>

@@ -20,6 +20,8 @@ export function splitId(id: string) {
 }
 
 const en = {
+  'present': 'Present',
+
   'site.description': 'Portfolio of Philippe Belda, future computer graphics engineer',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
@@ -47,12 +49,23 @@ const en = {
     "I'm an engineering student in mathematical modelling and computer graphics at ENSIMAG, with initial experience in R&D and applied software development. I love real-time rendering and image processing, and I'm looking for a 5 to 6 month end-of-studies internship starting January 18, 2027.",
   'about.skills': 'Skills',
   'about.experience': 'Experience',
-  'skills.frontend': 'Programming languages',
-  'skills.backend': 'Mathematics',
-  'skills.tools': 'Software and research',
+  'about.education': 'Education',
+  'skills.prog_lang': 'Programming languages',
+  'skills.prog_lang.list': ['C/C++', 'Python', 'Java', 'R'],
+  'skills.other': 'Other',
+  'skills.other.list': ['EDP', 'Linear algebra', 'Software Development Project Management', 'Technical Documentation and Research'],
+  'skills.tools': 'Software',
+  'skills.tools.list': ['Git', 'Linux', 'Windows', 'Docker'],
+
   'about.job1': 'Engineering Assistant Intern, Blue Ortho',
+  'about.job1.date': 'June – August 2026',
   'about.job2': 'Research Introduction Intern, INRIA',
-  'about.edu': 'Engineering Degree, ENSIMAG (Grenoble INP)',
+  'about.job2.date': '2026',
+  'about.edu1': 'Preparatory classes for engineering schools: MPSI and MP',
+  'about.edu1.date': '2022 – 2024',
+  'about.edu2': 'Engineering Degree, ENSIMAG (Grenoble INP)',
+  'about.edu2.date': '2024 – Today',
+
   'contact.title': 'Contact',
   'contact.text': 'The best way to reach me is by email.',
 } as const;
@@ -60,6 +73,8 @@ const en = {
 export type UiKey = keyof typeof en;
 
 const fr: Record<UiKey, string> = {
+  'present': 'Présent',
+
   'site.description': 'Portfolio de Philippe Belda, futur ingénieur en informatique graphique',
   'nav.home': 'Accueil',
   'nav.projects': 'Projets',
@@ -88,12 +103,20 @@ const fr: Record<UiKey, string> = {
     'Je suis étudiant ingénieur en modélisation mathématique et informatique graphique à l’ENSIMAG, avec une première expérience en R&D et en développement logiciel appliqué. Passionné de rendu temps réel et de traitement d’image, je recherche un stage de fin d’études de 5 à 6 mois à partir du 18 janvier 2027.',
   'about.skills': 'Compétences',
   'about.experience': 'Expérience',
-  'skills.frontend': 'Langages de programmation',
-  'skills.backend': 'Mathématiques',
-  'skills.tools': 'Logiciel et recherche',
+  'about.education': 'Formation',
+
+  'skills.prog_lang': 'Langages de programmation',
+  'skills.other': 'Autres',
+  'skills.other.list': ['EDP', 'Algèbre linéaire', 'Gestion de développement de projet logiciel', 'Documentation et recherche technique'],
+  'skills.tools': 'Logiciel',
+
   'about.job1': 'Stagiaire assistant ingénieur, Blue Ortho',
+  'about.job1.date': 'Juin – Août 2026',
   'about.job2': 'Stagiaire en introduction à la recherche, INRIA',
-  'about.edu': 'Diplôme d’ingénieur, ENSIMAG (Grenoble INP)',
+  'about.edu1': 'Classe préparatoire aux grandes écoles : MPSI et MP',
+  'about.edu2': "Diplôme d'ingénieur, ENSIMAG (Grenoble INP)",
+  'about.edu2.date': '2024 – Présent',
+
   'contact.title': 'Contact',
   'contact.text': 'Le meilleur moyen de me joindre est par e-mail.',
 };
