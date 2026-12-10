@@ -23,6 +23,7 @@ const en = {
   'present': 'Present',
 
   'site.description': 'Portfolio of Philippe Belda, future computer graphics engineer',
+  'site.disclaimer': 'Disclaimer: This website is still under construction, so some content may be missing',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
   'nav.about': 'About',
