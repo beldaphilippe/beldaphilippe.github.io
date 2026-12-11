@@ -1,7 +1,7 @@
 ---
 title: Python Rendering Engine
-summary: ""
-tags: [Python, Computer Graphics, HCMUT]
+summary: "OpenGL rendering pipeline school project"
+tags: [Python, Computer Graphics, HCMUT, OpenGL]
 year: "2026"
 
 role: School group project
@@ -54,3 +54,10 @@ Below is an example of a complex scene, rendered in the different modes provided
 ![](../../../assets/hcmut_cg/scene_select.drawio.png)
 ### Texture management
 ![](../../../assets/hcmut_cg/texture_management_diagram.png)
+
+
+## AI Usage
+Claude free version has been used to correct certain parts of the code. In no case AI
+has been use to design the structure of our project nor took major part in the writing
+of the code files. It has been used as a debugging/theoretical help tool rather than a
+coding support.

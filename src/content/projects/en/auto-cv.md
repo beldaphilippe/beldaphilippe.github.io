@@ -34,3 +34,6 @@ A reusable resume template that can be dropped into any Typst project and rebuil
 - How to package a template so that it can be adopted with a single file.
 
 ![Example](../../../assets/duck.webp)
+
+## AI Usage
+AI was used as an help to understand Typst language syntax.
